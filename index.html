@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>هلو ساره 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #0a0010;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== STARS ===== */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--d, 3s) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ===== FLOATING HEARTS ===== */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart-float {
+      position: absolute;
+      bottom: -60px;
+      font-size: var(--fs, 1.5rem);
+      animation: floatUp var(--dur, 8s) ease-in infinite;
+      opacity: 0;
+      animation-delay: var(--del, 0s);
+    }
+    @keyframes floatUp {
+      0% { bottom: -60px; opacity: 0; transform: translateX(0) rotate(0deg); }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.4; }
+      100% { bottom: 110vh; opacity: 0; transform: translateX(var(--tx, 30px)) rotate(var(--rot, 15deg)); }
+    }
+
+    /* ===== PAGES ===== */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      display: none;
+    }
+    .page.active { display: flex; }
+
+    /* ===== PAGE 1 ===== */
+    #page1 {
+      background: radial-gradient(ellipse at center, #1a002e 0%, #0a0010 70%);
+    }
+
+    .glowing-title {
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #fff;
+      text-shadow:
+        0 0 20px #ff69b4,
+        0 0 40px #ff1493,
+        0 0 80px #c71585;
+      animation: pulseGlow 2.5s ease-in-out infinite;
+      margin-bottom: 1rem;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493, 0 0 80px #c71585; }
+      50% { text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493, 0 0 120px #c71585, 0 0 160px #8b0057; }
+    }
+
+    .heart-emoji {
+      font-size: 4rem;
+      animation: heartBeat 1.2s ease-in-out infinite;
+      display: block;
+      margin-bottom: 2.5rem;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.3); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.2); }
+      70% { transform: scale(1); }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-romantic {
+      background: linear-gradient(135deg, #c71585, #8b0057);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.8rem;
+      font-size: 1.4rem;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff1493aa, 0 4px 15px rgba(0,0,0,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+    }
+    .btn-romantic::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      border-radius: 50px;
+    }
+    .btn-romantic:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 35px #ff1493cc, 0 6px 20px rgba(0,0,0,0.5);
+    }
+    .btn-romantic:active { transform: scale(0.97); }
+
+    /* ===== PAGE 2 ===== */
+    #page2 {
+      background: radial-gradient(ellipse at 30% 40%, #1f0035 0%, #0a0010 70%);
+    }
+
+    .letter-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,105,180,0.3);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      max-width: 600px;
+      width: 100%;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 40px rgba(255,20,147,0.15);
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.8s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #ff69b4;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 15px #ff1493;
+    }
+
+    .letter-text {
+      font-size: 1.15rem;
+      line-height: 2;
+      color: #f0d0e8;
+      font-weight: 300;
+    }
+
+    .letter-text strong {
+      color: #ff69b4;
+      font-weight: 700;
+    }
+
+    /* ===== PAGE 3 — VIDEO ===== */
+    #page3 {
+      background: radial-gradient(ellipse at center, #110020 0%, #05000e 100%);
+    }
+
+    /* Rose frame wrapper */
+    .rose-frame {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    /* The actual video sits inside the inner box */
+    .video-inner {
+      position: relative;
+      z-index: 2;
+      margin: 52px 52px;   /* leave room for corner roses */
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(255,20,147,0.35), 0 0 120px rgba(180,0,80,0.2);
+    }
+
+    video {
+      width: 100%;
+      display: block;
+    }
+
+    /* SVG rose border — absolutely positioned over the frame */
+    .rose-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Glowing frame line */
+    .frame-line {
+      position: absolute;
+      inset: 44px;
+      border: 2px solid rgba(255,105,180,0.55);
+      border-radius: 12px;
+      z-index: 1;
+      box-shadow: 0 0 12px rgba(255,20,147,0.4), inset 0 0 10px rgba(255,20,147,0.15);
+      pointer-events: none;
+    }
+
+    .back-btn {
+      margin-top: 1.8rem;
+      background: transparent;
+      border: 2px solid #ff69b4;
+      color: #ff69b4;
+      padding: 0.6rem 2rem;
+      font-size: 1rem;
+      font-family: 'Tajawal', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+      z-index: 5;
+    }
+    .back-btn:hover { background: #ff69b4; color: #fff; }
+
+    /* ===== PETALS ===== */
+    .petal {
+      position: fixed;
+      top: -40px;
+      font-size: var(--fs, 1.2rem);
+      animation: petalFall var(--dur, 6s) linear infinite;
+      animation-delay: var(--del, 0s);
+      opacity: 0.7;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes petalFall {
+      0% { top: -40px; opacity: 0.7; transform: translateX(0) rotate(0deg); }
+      100% { top: 110vh; opacity: 0; transform: translateX(var(--tx, 60px)) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<!-- Falling petals -->
+<div id="petalsContainer"></div>
+
+<!-- ======= PAGE 1 ======= -->
+<div class="page active" id="page1">
+  <span class="heart-emoji">💗</span>
+  <h1 class="glowing-title">هلو ساره 💕</h1>
+  <br/>
+  <button class="btn-romantic" onclick="goPage2()">هلاوو 🌹</button>
+</div>
+
+<!-- ======= PAGE 2 ======= -->
+<div class="page" id="page2">
+  <div class="letter-card">
+    <div class="letter-title">ساره 💌</div>
+    <p class="letter-text">
+      أني بكل تفاصيلج ...<br/><br/>
+      بضحكتج اللي تضوّي الدنيا 🌸<br/>
+      وبنظرتج اللي تگول ألف كلمة بدون ما تحچي 🥺<br/>
+      بصوتج اللي يخلّي كل شي يبدو أحلى 🎶<br/>
+      وبطيبتج اللي ما تشبهها طيبة ثانية 💖<br/><br/>
+      أنتِ مو بس شخص بحياتي ...<br/>
+      أنتِ <strong>اللحظة اللي تخليني أحس بكل شي 💫</strong><br/><br/>
+      أحبج بكل تفاصيلج .. حتى اللي ما تشوفينها بنفسج 🌹
+    </p>
+  </div>
+  <button class="btn-romantic" onclick="goPage3()">أي ؟ 🫦💕</button>
+</div>
+
+<!-- ======= PAGE 3 ======= -->
+<div class="page" id="page3">
+  <div class="rose-frame">
+
+    <!-- Glowing border line -->
+    <div class="frame-line"></div>
+
+    <!-- Video -->
+    <div class="video-inner">
+      <video controls autoplay>
+        <source src="mp4.1234" type="video/mp4"/>
+        المتصفح ما يدعم الفيديو
+      </video>
+    </div>
+
+    <!-- SVG Rose Border -->
+    <svg class="rose-border-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Rose petal gradient -->
+        <radialGradient id="rg1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff85c0"/>
+          <stop offset="60%" stop-color="#e0145a"/>
+          <stop offset="100%" stop-color="#7a0030"/>
+        </radialGradient>
+        <radialGradient id="rg2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffaad4"/>
+          <stop offset="50%" stop-color="#d01060"/>
+          <stop offset="100%" stop-color="#6a0028"/>
+        </radialGradient>
+        <radialGradient id="leafG" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#66cc55"/>
+          <stop offset="100%" stop-color="#1a5e0a"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softglow">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- ═══════════ VINE LINES ═══════════ -->
+      <!-- Top vine -->
+      <path d="M 90 44 Q 200 20 400 38 Q 600 20 710 44" stroke="#2d8020" stroke-width="2" fill="none" opacity="0.8"/>
+      <!-- Bottom vine -->
+      <path d="M 90 456 Q 200 480 400 462 Q 600 480 710 456" stroke="#2d8020" stroke-width="2" fill="none" opacity="0.8"/>
+      <!-- Left vine -->
+      <path d="M 44 90 Q 18 200 38 250 Q 18 300 44 410" stroke="#2d8020" stroke-width="2" fill="none" opacity="0.8"/>
+      <!-- Right vine -->
+      <path d="M 756 90 Q 782 200 762 250 Q 782 300 756 410" stroke="#2d8020" stroke-width="2" fill="none" opacity="0.8"/>
+
+      <!-- Small leaves on top vine -->
+      <ellipse cx="180" cy="32" rx="14" ry="7" fill="url(#leafG)" transform="rotate(-20,180,32)" opacity="0.85"/>
+      <ellipse cx="300" cy="28" rx="12" ry="6" fill="url(#leafG)" transform="rotate(10,300,28)" opacity="0.85"/>
+      <ellipse cx="500" cy="28" rx="12" ry="6" fill="url(#leafG)" transform="rotate(-10,500,28)" opacity="0.85"/>
+      <ellipse cx="620" cy="32" rx="14" ry="7" fill="url(#leafG)" transform="rotate(20,620,32)" opacity="0.85"/>
+      <!-- Small leaves on bottom vine -->
+      <ellipse cx="180" cy="468" rx="14" ry="7" fill="url(#leafG)" transform="rotate(20,180,468)" opacity="0.85"/>
+      <ellipse cx="300" cy="472" rx="12" ry="6" fill="url(#leafG)" transform="rotate(-10,300,472)" opacity="0.85"/>
+      <ellipse cx="500" cy="472" rx="12" ry="6" fill="url(#leafG)" transform="rotate(10,500,472)" opacity="0.85"/>
+      <ellipse cx="620" cy="468" rx="14" ry="7" fill="url(#leafG)" transform="rotate(-20,620,468)" opacity="0.85"/>
+      <!-- Side leaves -->
+      <ellipse cx="32" cy="180" rx="7" ry="14" fill="url(#leafG)" transform="rotate(-10,32,180)" opacity="0.85"/>
+      <ellipse cx="768" cy="180" rx="7" ry="14" fill="url(#leafG)" transform="rotate(10,768,180)" opacity="0.85"/>
+      <ellipse cx="32" cy="320" rx="7" ry="14" fill="url(#leafG)" transform="rotate(10,32,320)" opacity="0.85"/>
+      <ellipse cx="768" cy="320" rx="7" ry="14" fill="url(#leafG)" transform="rotate(-10,768,320)" opacity="0.85"/>
+
+      <!-- ═══════════ ROSE MACRO — reusable group via <use> ═══════════ -->
+      <!-- Rose at top-left corner (cx=68, cy=44) -->
+      <g filter="url(#softglow)" transform="translate(68,44)">
+        <!-- outer petals -->
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(72)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(144)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(216)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(288)" opacity="0.9"/>
+        <!-- mid petals -->
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(36)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(108)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(180)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(252)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(324)" opacity="0.95"/>
+        <!-- center -->
+        <circle cx="0" cy="0" r="6" fill="#8b0040"/>
+        <circle cx="0" cy="0" r="3" fill="#ff85c0" opacity="0.6"/>
+      </g>
+
+      <!-- Rose at top-right corner -->
+      <g filter="url(#softglow)" transform="translate(732,44)">
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(72)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(144)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(216)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(288)" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(36)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(108)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(180)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(252)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(324)" opacity="0.95"/>
+        <circle cx="0" cy="0" r="6" fill="#8b0040"/>
+        <circle cx="0" cy="0" r="3" fill="#ff85c0" opacity="0.6"/>
+      </g>
+
+      <!-- Rose at bottom-left corner -->
+      <g filter="url(#softglow)" transform="translate(68,456)">
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(72)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(144)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(216)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(288)" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(36)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(108)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(180)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(252)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(324)" opacity="0.95"/>
+        <circle cx="0" cy="0" r="6" fill="#8b0040"/>
+        <circle cx="0" cy="0" r="3" fill="#ff85c0" opacity="0.6"/>
+      </g>
+
+      <!-- Rose at bottom-right corner -->
+      <g filter="url(#softglow)" transform="translate(732,456)">
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(72)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(144)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(216)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(288)" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(36)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(108)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(180)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(252)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(324)" opacity="0.95"/>
+        <circle cx="0" cy="0" r="6" fill="#8b0040"/>
+        <circle cx="0" cy="0" r="3" fill="#ff85c0" opacity="0.6"/>
+      </g>
+
+      <!-- Mid-top rose -->
+      <g filter="url(#softglow)" transform="translate(400,36) scale(0.75)">
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(72)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(144)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(216)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(288)" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(36)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(108)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(180)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(252)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(324)" opacity="0.95"/>
+        <circle cx="0" cy="0" r="6" fill="#8b0040"/>
+        <circle cx="0" cy="0" r="3" fill="#ff85c0" opacity="0.6"/>
+      </g>
+
+      <!-- Mid-bottom rose -->
+      <g filter="url(#softglow)" transform="translate(400,464) scale(0.75)">
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(72)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(144)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(216)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(288)" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(36)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(108)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(180)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(252)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(324)" opacity="0.95"/>
+        <circle cx="0" cy="0" r="6" fill="#8b0040"/>
+        <circle cx="0" cy="0" r="3" fill="#ff85c0" opacity="0.6"/>
+      </g>
+
+      <!-- Mid-left rose -->
+      <g filter="url(#softglow)" transform="translate(38,250) scale(0.7)">
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(72)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(144)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(216)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(288)" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(36)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(108)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(180)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(252)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(324)" opacity="0.95"/>
+        <circle cx="0" cy="0" r="6" fill="#8b0040"/>
+        <circle cx="0" cy="0" r="3" fill="#ff85c0" opacity="0.6"/>
+      </g>
+
+      <!-- Mid-right rose -->
+      <g filter="url(#softglow)" transform="translate(762,250) scale(0.7)">
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(0)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(72)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(144)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(216)" opacity="0.9"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="16" fill="url(#rg1)" transform="rotate(288)" opacity="0.9"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(36)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(108)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(180)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(252)" opacity="0.95"/>
+        <ellipse cx="0" cy="-9" rx="8" ry="11" fill="url(#rg2)" transform="rotate(324)" opacity="0.95"/>
+        <circle cx="0" cy="0" r="6" fill="#8b0040"/>
+        <circle cx="0" cy="0" r="3" fill="#ff85c0" opacity="0.6"/>
+      </g>
+    </svg>
+    <!-- end SVG rose border -->
+
+  </div><!-- end rose-frame -->
+  <button class="back-btn" onclick="goPage1()">← ارجع للبداية</button>
+</div>
+
+<script>
+  /* ── Stars ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 140; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%; left:${Math.random()*100}%;
+      --d:${(Math.random()*4+2).toFixed(1)}s;
+      animation-delay:${(Math.random()*5).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  /* ── Floating Hearts ── */
+  const hc = document.getElementById('heartsContainer');
+  const heartEmojis = ['💕','💗','💖','💓','💞','🌹','✨','💫'];
+  for (let i = 0; i < 22; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.cssText = `
+      left:${Math.random()*100}%;
+      --fs:${(Math.random()*1.5+0.8).toFixed(1)}rem;
+      --dur:${(Math.random()*7+6).toFixed(1)}s;
+      --del:${(Math.random()*10).toFixed(1)}s;
+      --tx:${(Math.random()*80-40).toFixed(0)}px;
+      --rot:${(Math.random()*30-15).toFixed(0)}deg;
+    `;
+    hc.appendChild(h);
+  }
+
+  /* ── Falling Petals ── */
+  const pc = document.getElementById('petalsContainer');
+  const petals = ['🌸','🌺','🌷'];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random()*petals.length)];
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      --fs:${(Math.random()*1.2+0.7).toFixed(1)}rem;
+      --dur:${(Math.random()*5+5).toFixed(1)}s;
+      --del:${(Math.random()*8).toFixed(1)}s;
+      --tx:${(Math.random()*100-50).toFixed(0)}px;
+    `;
+    pc.appendChild(p);
+  }
+
+  /* ── Navigation ── */
+  function goPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  function goPage1() { goPage('page1'); }
+  function goPage2() { goPage('page2'); }
+  function goPage3() { goPage('page3'); }
+</script>
+</body>
+</html>
